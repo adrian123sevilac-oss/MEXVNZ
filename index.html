@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEXVNZ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #090d16;
+      background-image: radial-gradient(circle at top, rgba(56,189,248,.14), transparent 55%);
+      color: #fff;
+    }
+    .item-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+      padding: 12px;
+      background: #151b28;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .item-card:hover {
+      background: #1b2334;
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+    .item-image {
+      display: block;
+      width: 76px;
+      height: 76px;
+      flex: 0 0 76px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #0c1422;
+    }
+    .item-info {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+    .item-type {
+      display: inline-block;
+      color: #38bdf8;
+      background: rgba(56,189,248,.12);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+    .item-title {
+      margin: 0;
+      color: #f8fafc;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .item-description {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .item-actions {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      margin-left: 2px;
+    }
+    .item-action {
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      background: rgba(56,189,248,.12);
+      color: #e2e8f0;
+      border: 1px solid rgba(56,189,248,.3);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .copy-btn:hover {
+      background: rgba(56,189,248,.22);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .copy-btn.copied {
+      background: rgba(34,197,94,.18);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+    .filtro-btn {
+      background: #151b28;
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .filtro-btn:hover {
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .filtro-btn.activo {
+      background: rgba(56,189,248,.18);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    @media (max-width: 380px) {
+      .item-card { gap: 9px; padding: 10px; }
+      .item-image { width: 68px; height: 68px; flex-basis: 68px; }
+      .item-title { font-size: 13px; }
+      .item-action { font-size: 10px; }
+      .copy-btn { padding: 4px 6px; font-size: 9px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-50">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside aria-label="Menú lateral" class="w-full lg:w-[250px] shrink-0 flex flex-row lg:flex-col gap-2.5 bg-[#0f1624] border-b lg:border-b-0 lg:border-r border-sky-400/25 p-3 lg:pt-5 lg:min-h-screen">
+      <div class="hidden lg:flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#151d2e]/80 border border-white/10 text-[11px]">
+        <span class="font-bold text-[#38bdf8]">Visibles</span>
+        <span id="contadorMenu" class="font-extrabold text-slate-200">0 / 0</span>
+      </div>
+      <a href="#juego" class="flex-1 lg:flex-none flex flex-col justify-center min-h-[78px] bg-[#151d2e] hover:bg-[#1b253a] border border-white/10 hover:border-[#38bdf8] rounded-xl px-3 py-2 transition-all">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#38bdf8]">Menú 1</span>
+        <span class="text-sm font-bold text-slate-100">Juego</span>
+        <span class="text-xs text-slate-400">Minecraft</span>
+      </a>
+      <a href="#packs" class="flex-1 lg:flex-none flex flex-col justify-center min-h-[78px] bg-[#151d2e] hover:bg-[#1b253a] border border-white/10 hover:border-[#38bdf8] rounded-xl px-3 py-2 transition-all">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#38bdf8]">hola</span>
+        <span class="text-sm font-bold text-slate-100">hola</span>
+        <span class="text-xs text-slate-400">hola</span>
+      </a>
+      <button
+        id="abrirMdDiscord"
+        type="button"
+        class="flex-1 lg:flex-none flex flex-col justify-center items-start text-left min-h-[68px] lg:min-h-[58px] bg-[#151d2e] hover:bg-[#1b253a] border border-white/10 hover:border-[#38bdf8] rounded-xl px-3 py-1.5 transition-all cursor-pointer"
+      >
+        <span class="text-[10px] font-bold uppercase tracking-wider text-[#38bdf8]">Menú 3</span>
+        <span class="text-xs font-bold text-slate-100">MD Discord</span>
+        <span class="text-[11px] text-slate-400">Dudas y contacto</span>
+      </button>
+    </aside>
+
+    <main class="flex-1 flex justify-center px-4 py-10">
+      <div class="w-full max-w-[540px]">
+        <header class="text-center mt-[40px] mb-7">
+          <div class="relative w-24 h-24 mx-auto mb-3.5 rounded-full border-2 border-[#38bdf8] bg-[#151b28] shadow-lg shadow-sky-500/15 overflow-hidden flex items-center justify-center">
+            <img
+              id="avatarImg"
+              src="832699.jpg"
+              alt="Avatar MEXVNZ"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('avatarFallback').classList.remove('hidden');"
+            >
+            <div id="avatarFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#151b28] to-[#0c0f17] text-[#38bdf8]">
+              <span class="text-[10px] font-extrabold tracking-wider">MEXVNZ</span>
+            </div>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-1">MEXVNZ</h1>
+          <p class="text-sm text-slate-400">Juegos, descargas y enlaces directos.</p>
+        </header>
+
+        <div class="mb-6">
+          <input
+            id="barraBusqueda"
+            type="search"
+            placeholder="Buscar juego, pack o addon..."
+            aria-label="Buscar juego, pack o addon"
+            class="w-full bg-[#151b28] text-slate-100 placeholder-slate-400 border border-white/10 focus:border-[#38bdf8] focus:outline-none rounded-xl px-4 py-3 text-sm transition-colors"
+          >
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+            <div id="filtrosTipo" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="filtro-btn activo" data-filtro="TODOS">Todos</button>
+              <button type="button" class="filtro-btn" data-filtro="JUEGO">JUEGO</button>
+              <button type="button" class="filtro-btn" data-filtro="PACK">PACK</button>
+              <button type="button" class="filtro-btn" data-filtro="ADDON">ADDON</button>
+            </div>
+            <button
+              id="abrirAyuda"
+              type="button"
+              class="bg-[#151b28] hover:bg-[#1b2334] text-[#38bdf8] border border-sky-400/30 hover:border-[#38bdf8] rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors cursor-pointer"
+            >
+              Ayuda
+            </button>
+          </div>
+          <p id="sinResultados" class="hidden text-center text-xs text-slate-400 mt-2.5">
+            No se encontraron resultados para tu búsqueda.
+          </p>
+        </div>
+
+        <section id="juego" class="mb-6">
+          <h2 class="text-lg font-bold text-sky-400 mb-3">Juego</h2>
+          <a href="https://www.mediafire.com/file/cjpcf5362u1hu97/minecraft-1.26.71.1-64bits.apk/file" target="_blank" rel="noopener noreferrer" class="item-card">
+            <img src="juego.png" alt="Imagen del juego" class="item-image" onerror="this.removeAttribute('src'); this.alt='Imagen'; this.style.objectFit='contain'; this.style.padding='8px'; this.style.color='#94a3b8';">
+            <div class="item-info">
+              <span class="item-type">JUEGO</span>
+              <h3 class="item-title">MINECRAFT</h3>
+              <p class="item-description">Minecraft 1.26.71.1 •64bits •1GB •Bedrock</p>
+            </div>
+            <div class="item-actions">
+              <span class="item-action">ir ↗</span>
+              <button type="button" class="copy-btn" data-copiar-enlace="https://www.mediafire.com/file/cjpcf5362u1hu97/minecraft-1.26.71.1-64bits.apk/file">Copiar</button>
+            </div>
+          </a>
+        </section>
+
+        <section id="packs">
+          <div class="flex flex-col gap-3">
+            <a href="https://www.mediafire.com/file/xsd8h9tktmqordn/Actions_Stuff_1.13.mcpack/file" target="_blank" rel="noopener noreferrer" class="item-card">
+              <img src="action.jpg" alt="Imagen del pack 1" class="item-image" onerror="this.removeAttribute('src'); this.alt='Imagen'; this.style.objectFit='contain'; this.style.padding='8px'; this.style.color='#94a3b8';">
+              <div class="item-info">
+                <span class="item-type">PACK</span>
+                <h3 class="item-title">Action and Stuff</h3>
+                <p class="item-description">Action and Stuff_1.13 •36MB</p>
+              </div>
+              <div class="item-actions">
+                <span class="item-action">Ir ↗</span>
+                <button type="button" class="copy-btn" data-copiar-enlace="https://www.mediafire.com/file/xsd8h9tktmqordn/Actions_Stuff_1.13.mcpack/file">Copiar</button>
+              </div>
+            </a>
+
+            <a href="https://www.mediafire.com/file/5xiq9vlwvcautdy/Prizma+Visuals+2.2.mcpack/file" target="_blank" rel="noopener noreferrer" class="item-card">
+              <img src="prisma.jpg" alt="Imagen del pack 2" class="item-image" onerror="this.removeAttribute('src'); this.alt='Imagen'; this.style.objectFit='contain'; this.style.padding='8px'; this.style.color='#94a3b8';">
+              <div class="item-info">
+                <span class="item-type">PACK</span>
+                <h3 class="item-title">Prisma Visuals</h3>
+                <p class="item-description">Prisma Visuals 2.2 •37MB</p>
+              </div>
+              <div class="item-actions">
+                <span class="item-action">Ir ↗</span>
+                <button type="button" class="copy-btn" data-copiar-enlace="https://www.mediafire.com/file/5xiq9vlwvcautdy/Prizma+Visuals+2.2.mcpack/file">Copiar</button>
+              </div>
+            </a>
+
+            <a href="https://www.mediafire.com/file/r07romxqga0dqmt/DynamicLightAddon.mcaddon/file" target="_blank" rel="noopener noreferrer" class="item-card">
+              <img src="dynamic.jpg" alt="Imagen del pack 3" class="item-image" onerror="this.removeAttribute('src'); this.alt='Imagen'; this.style.objectFit='contain'; this.style.padding='8px'; this.style.color='#94a3b8';">
+              <div class="item-info">
+                <span class="item-type">ADDON</span>
+                <h3 class="item-title">DynamicLight ADDON</h3>
+                <p class="item-description">Dynamic Light •195KB</p>
+              </div>
+              <div class="item-actions">
+                <span class="item-action">Ir ↗</span>
+                <button type="button" class="copy-btn" data-copiar-enlace="https://www.mediafire.com/file/r07romxqga0dqmt/DynamicLightAddon.mcaddon/file">Copiar</button>
+              </div>
+            </a>
+
+            <a href="https://ejemplo.com/pack4" target="_blank" rel="noopener noreferrer" class="item-card">
+              <img src="pack4.jpg" alt="Imagen del pack 4" class="item-image" onerror="this.removeAttribute('src'); this.alt='Imagen'; this.style.objectFit='contain'; this.style.padding='8px'; this.style.color='#94a3b8';">
+              <div class="item-info">
+                <span class="item-type">PACK</span>
+                <h3 class="item-title">Pack / Descarga 4</h3>
+                <p class="item-description">Descripción corta del pack.</p>
+              </div>
+              <div class="item-actions">
+                <span class="item-action">Ir ↗</span>
+                <button type="button" class="copy-btn" data-copiar-enlace="https://ejemplo.com/pack4">Copiar</button>
+              </div>
+            </a>
+
+            <a href="https://ejemplo.com/pack5" target="_blank" rel="noopener noreferrer" class="item-card">
+              <img src="pack5.jpg" alt="Imagen del pack 5" class="item-image" onerror="this.removeAttribute('src'); this.alt='Imagen'; this.style.objectFit='contain'; this.style.padding='8px'; this.style.color='#94a3b8';">
+              <div class="item-info">
+                <span class="item-type">PACK</span>
+                <h3 class="item-title">Pack / Descarga 5</h3>
+                <p class="item-description">Descripción corta del pack.</p>
+              </div>
+              <div class="item-actions">
+                <span class="item-action">Ir ↗</span>
+                <button type="button" class="copy-btn" data-copiar-enlace="https://ejemplo.com/pack5">Copiar</button>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <footer id="redes" class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+          <a href="https://discord.gg/EVaTUV82yT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-[#151b28] hover:bg-[#1b2334] border border-white/10 hover:border-[#38bdf8] rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-200">
+            Comunidad / Discord <span class="text-[#38bdf8]">↗</span>
+          </a>
+          <a href="https://www.youtube.com/@MEXVNZ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-[#151b28] hover:bg-[#1b2334] border border-white/10 hover:border-[#38bdf8] rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-200">
+            YouTube <span class="text-[#38bdf8]">↗</span>
+          </a>
+          <p class="w-full mt-3 text-center text-sm text-slate-300">Dar todos los creditos a MEXVNZ más información en discord.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div
+    id="modalMdDiscord"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloMdDiscord"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4"
+  >
+    <div class="w-full max-w-[390px] bg-[#151b28] border border-sky-400/30 rounded-2xl p-5 text-slate-100 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-2.5">
+        <h2 id="tituloMdDiscord" class="text-base font-extrabold text-[#38bdf8]">Contacto por Discord</h2>
+        <button
+          id="cerrarMdDiscordX"
+          type="button"
+          aria-label="Cerrar ventana"
+          class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 rounded-lg cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed mb-4">
+        Si tienes cualquier duda, problema con un enlace o sugerencia, envíame un <span class="text-[#38bdf8] font-bold">MD al Discord</span>.
+      </p>
+
+      <div class="flex items-center justify-end gap-2">
+        <button
+          id="cerrarMdDiscordBtn"
+          type="button"
+          class="bg-[#0f1624] hover:bg-[#1b253a] text-slate-300 border border-white/10 font-bold text-xs px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+          Cerrar
+        </button>
+        <a
+          href="https://discord.com/users/1528631396074000416"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-[#38bdf8] hover:bg-sky-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition-colors"
+        >
+          Abrir MD ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="modalAyuda"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloAyuda"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4"
+  >
+    <div class="w-full max-w-[460px] bg-[#151b28] border border-sky-400/30 rounded-2xl p-5 text-slate-100 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <h2 id="tituloAyuda" class="text-base font-extrabold text-[#38bdf8]">Ayuda y cómo instalar</h2>
+        <button
+          id="cerrarAyudaX"
+          type="button"
+          aria-label="Cerrar ayuda"
+          class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 rounded-lg cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <div>
+          <p class="font-bold text-white mb-1">1. Descargar y copiar enlaces</p>
+          <p class="text-slate-400">Toca la tarjeta o <span class="text-[#38bdf8] font-semibold">Ir ↗</span> para abrir el enlace, o usa <span class="text-[#38bdf8] font-semibold">Copiar</span> para pegarlo donde quieras.</p>
+        </div>
+        <div>
+          <p class="font-bold text-white mb-1">2. Packs y Addons (.mcpack / .mcaddon)</p>
+          <p class="text-slate-400">Al terminar la descarga, ábrelos con el juego para importarlos y actívalos en los recursos o comportamientos de tu mundo.</p>
+        </div>
+        <div>
+          <p class="font-bold text-white mb-1">3. Créditos y soporte</p>
+          <p class="text-slate-400">Da créditos a <span class="text-white font-semibold">MEXVNZ</span> si compartes contenido. Para dudas o reportar enlaces, entra al Discord o YouTube.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button
+          id="cerrarAyudaBtn"
+          type="button"
+          class="bg-[#38bdf8] hover:bg-sky-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const barraBusqueda = document.getElementById("barraBusqueda");
+    const sinResultados = document.getElementById("sinResultados");
+    const contadorMenu = document.getElementById("contadorMenu");
+    const botonesFiltro = document.querySelectorAll(".filtro-btn");
+    const seccionesFiltrables = ["juego", "packs"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    let filtroActivo = "TODOS";
+
+    function aplicarFiltros() {
+      const consulta = barraBusqueda.value.toLowerCase().trim();
+      let totalVisibles = 0;
+      let totalTarjetas = 0;
+
+      seccionesFiltrables.forEach((seccion) => {
+        const tarjetas = seccion.querySelectorAll(".item-card");
+        totalTarjetas += tarjetas.length;
+        let visiblesEnSeccion = 0;
+
+        tarjetas.forEach((tarjeta) => {
+          const nombre = (tarjeta.querySelector(".item-title")?.textContent || "").toLowerCase();
+          const tipo = (tarjeta.querySelector(".item-type")?.textContent || "").trim().toUpperCase();
+          const visible = (!consulta || nombre.includes(consulta)) && (filtroActivo === "TODOS" || tipo === filtroActivo);
+
+          tarjeta.style.display = visible ? "" : "none";
+          if (visible) visiblesEnSeccion++;
+        });
+
+        seccion.style.display = visiblesEnSeccion > 0 ? "" : "none";
+        totalVisibles += visiblesEnSeccion;
+      });
+
+      if (contadorMenu) contadorMenu.textContent = `${totalVisibles} / ${totalTarjetas}`;
+      sinResultados.classList.toggle("hidden", totalVisibles > 0);
+    }
+
+    botonesFiltro.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        filtroActivo = boton.dataset.filtro || "TODOS";
+        botonesFiltro.forEach((b) => b.classList.toggle("activo", b === boton));
+        aplicarFiltros();
+      });
+    });
+
+    barraBusqueda.addEventListener("input", aplicarFiltros);
+    aplicarFiltros();
+
+    async function copiarTexto(texto) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(texto);
+        return;
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = texto;
+      textarea.readOnly = true;
+      textarea.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((boton) => {
+      boton.addEventListener("click", async (evento) => {
+        evento.preventDefault();
+        evento.stopPropagation();
+
+        const enlace = boton.dataset.copiarEnlace || boton.closest(".item-card")?.getAttribute("href");
+        if (!enlace) return;
+
+        try {
+          await copiarTexto(enlace);
+          const textoOriginal = boton.textContent;
+          boton.textContent = "¡Copiado!";
+          boton.classList.add("copied");
+          clearTimeout(boton._timerCopiado);
+          boton._timerCopiado = setTimeout(() => {
+            boton.textContent = textoOriginal;
+            boton.classList.remove("copied");
+          }, 1500);
+        } catch (err) {
+          console.error("No se pudo copiar el enlace:", err);
+        }
+      });
+    });
+
+    const modalMdDiscord = document.getElementById("modalMdDiscord");
+    const mostrarMdDiscord = (visible) => modalMdDiscord.classList.toggle("hidden", !visible);
+
+    document.getElementById("abrirMdDiscord").addEventListener("click", () => mostrarMdDiscord(true));
+    document.getElementById("cerrarMdDiscordX").addEventListener("click", () => mostrarMdDiscord(false));
+    document.getElementById("cerrarMdDiscordBtn").addEventListener("click", () => mostrarMdDiscord(false));
+    modalMdDiscord.addEventListener("click", (evento) => {
+      if (evento.target === modalMdDiscord) mostrarMdDiscord(false);
+    });
+
+    const modalAyuda = document.getElementById("modalAyuda");
+    const mostrarAyuda = (visible) => modalAyuda.classList.toggle("hidden", !visible);
+
+    document.getElementById("abrirAyuda").addEventListener("click", () => mostrarAyuda(true));
+    document.getElementById("cerrarAyudaX").addEventListener("click", () => mostrarAyuda(false));
+    document.getElementById("cerrarAyudaBtn").addEventListener("click", () => mostrarAyuda(false));
+    modalAyuda.addEventListener("click", (evento) => {
+      if (evento.target === modalAyuda) mostrarAyuda(false);
+    });
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") {
+        if (!modalMdDiscord.classList.contains("hidden")) mostrarMdDiscord(false);
+        if (!modalAyuda.classList.contains("hidden")) mostrarAyuda(false);
+      }
+    });
+  </script>
+</body>
+</html>
